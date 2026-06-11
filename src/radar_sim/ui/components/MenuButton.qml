@@ -12,22 +12,22 @@ Item {
     signal requestOpen()
     signal requestClose()
 
-    implicitWidth: labelItem.implicitWidth + 24
-    implicitHeight: 36
+    implicitWidth: labelItem.implicitWidth + 16
+    implicitHeight: 26
 
     Rectangle {
         id: hitTarget
         anchors.fill: parent
-        radius: 4
-        color: root.opened ? "#2a4a6a" : (mouseArea.containsMouse ? "#243548" : "transparent")
+        radius: 3
+        color: root.opened ? "#243548" : (mouseArea.containsMouse ? "#1c2838" : "transparent")
 
         Text {
             id: labelItem
             anchors.centerIn: parent
             text: root.label
-            color: root.opened || mouseArea.containsMouse ? "#e8f0ff" : "#b8c8dc"
-            font.pixelSize: 13
-            font.weight: Font.Medium
+            color: root.opened || mouseArea.containsMouse ? "#e8f0ff" : "#9cb0c4"
+            font.pixelSize: 11
+            font.weight: Font.Normal
         }
 
         MouseArea {
@@ -49,37 +49,37 @@ Item {
         visible: root.opened
         z: 100
         x: 0
-        y: parent.height + 2
-        width: Math.max(root.width, 160)
-        implicitHeight: menuColumn.implicitHeight + 8
+        y: parent.height + 1
+        width: Math.max(root.width, 148)
+        implicitHeight: menuColumn.implicitHeight + 6
         height: implicitHeight
         color: "#1a2332"
-        border.color: "#3d5166"
+        border.color: "#354858"
         border.width: 1
-        radius: 4
+        radius: 3
 
         Column {
             id: menuColumn
             anchors.fill: parent
-            anchors.margins: 4
-            spacing: 2
+            anchors.margins: 3
+            spacing: 1
 
             Repeater {
                 model: root.menuItems
 
                 Rectangle {
-                    width: dropdown.width - 8
-                    height: 28
-                    radius: 3
-                    color: itemMouse.containsMouse ? "#2a4058" : "transparent"
+                    width: dropdown.width - 6
+                    height: 24
+                    radius: 2
+                    color: itemMouse.containsMouse ? "#263648" : "transparent"
 
                     Text {
                         anchors.verticalCenter: parent.verticalCenter
                         anchors.left: parent.left
-                        anchors.leftMargin: 10
+                        anchors.leftMargin: 8
                         text: modelData.label
-                        color: modelData.enabled === false ? "#5a6a7a" : "#dce6f2"
-                        font.pixelSize: 12
+                        color: modelData.enabled === false ? "#5a6a7a" : "#d0dce8"
+                        font.pixelSize: 11
                     }
 
                     MouseArea {

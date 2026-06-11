@@ -30,37 +30,70 @@ ApplicationWindow {
             Layout.fillHeight: true
             z: 0
 
-            Rectangle {
+            GridView {
+                id: sceneGrid
                 anchors.fill: parent
-                color: "#101820"
+                gridSpacingM: App.scene.gridSpacingM
+                halfExtentM: App.scene.halfExtentM
+                pixelsPerMeter: App.scene.pixelsPerMeter
+                panXM: App.scene.panXM
+                panYM: App.scene.panYM
 
-                Column {
-                    anchors.centerIn: parent
-                    spacing: 8
-
-                    Text {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: "Scene View"
-                        color: "#4a6078"
-                        font.pixelSize: 22
-                        font.weight: Font.Light
+                Connections {
+                    target: App.scene
+                    function onViewChanged() {
+                        sceneGrid.redraw()
                     }
-
-                    Text {
-                        anchors.horizontalCenter: parent.horizontalCenter
-                        text: "Use the menu to add objects and configure the radar"
-                        color: "#3a5068"
-                        font.pixelSize: 13
+                    function onGridDisplayChanged() {
+                        sceneGrid.redraw()
                     }
                 }
 
-                Rectangle {
-                    anchors.fill: parent
-                    anchors.margins: 1
-                    color: "transparent"
-                    border.color: "#1a2838"
-                    border.width: 1
+                onPointerMoved: function(x, y) {
+                    App.scene.screenToWorld(x, y, sceneGrid.width, sceneGrid.height)
                 }
+
+                onPointerExited: App.scene.clearCursor()
+
+                onPanRequested: function(deltaX, deltaY) {
+                    App.scene.panByScreenDelta(
+                        deltaX,
+                        deltaY,
+                        sceneGrid.width,
+                        sceneGrid.height,
+                        App.scene.pixelsPerMeter
+                    )
+                }
+
+                onZoomRequested: function(x, y, factor) {
+                    App.scene.zoomAt(
+                        x,
+                        y,
+                        factor,
+                        sceneGrid.width,
+                        sceneGrid.height,
+                        App.scene.pixelsPerMeter
+                    )
+                }
+            }
+
+            GridConfigDropdown {
+                id: gridConfig
+                anchors.top: parent.top
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.topMargin: 12
+                z: 30
+                gridSpacingM: App.scene.gridSpacingM
+                onCellSizeSelected: function(valueM) {
+                    App.scene.setGridSpacingM(valueM)
+                }
+            }
+
+            MouseArea {
+                anchors.fill: parent
+                visible: gridConfig.opened
+                z: 25
+                onClicked: gridConfig.close()
             }
 
             MouseArea {
