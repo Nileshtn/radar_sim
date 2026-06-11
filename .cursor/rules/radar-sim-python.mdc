@@ -1,0 +1,14 @@
+---
+description: Python conventions for radar_sim signal processing and backend
+globs: src/**/*.py
+alwaysApply: false
+---
+
+# Python Conventions
+
+- Python 3.10+ with type hints on public functions and dataclass configs.
+- `snake_case` for functions/variables; `PascalCase` for Qt objects exposed to QML.
+- Radar parameters as dataclasses or frozen config objects — not loose dicts.
+- DSP functions are pure where possible: inputs in → arrays + metadata out.
+- Array work goes through `radar_sim.backend` (NumPy/CuPy), not direct `cupy` imports in UI or scene code.
+- Tests live beside modules or in `tests/`; use deterministic seeds for simulation assertions.

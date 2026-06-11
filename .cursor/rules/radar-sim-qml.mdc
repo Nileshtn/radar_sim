@@ -1,0 +1,13 @@
+---
+description: QML UI patterns for the radar simulator
+globs: src/**/*.qml
+alwaysApply: false
+---
+
+# QML Conventions
+
+- QML handles layout, visuals, and user input only — call Python via exposed properties, signals, and slots.
+- One main window QML; reusable pieces in `ui/components/`.
+- Bind radar parameters to backend models; validate ranges in Python, not QML.
+- Use consistent naming: `RadarModulePanel`, `SceneView`, `ObjectInspector`.
+- Prefer Qt Quick 3D or 2D scene items for object/radar placement (match whatever the project already uses).

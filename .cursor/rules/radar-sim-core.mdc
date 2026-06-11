@@ -1,0 +1,31 @@
+---
+description: Radar Sim project goals, architecture, and roadmap
+alwaysApply: true
+---
+
+# Radar Sim — Core Context
+
+Read `PROJECT_DECISIONS.md` before architectural or stack changes.
+
+## What we are building
+
+FMCW radar desktop simulator: spawn objects → place radar → set parameters → TX chirp → RX echo → FFT → peak find → **range** and **radial velocity**.
+
+## Stack (do not swap without updating PROJECT_DECISIONS.md)
+
+- **PyQt6 + QML** for UI and scene visualization
+- **Python** backend (models/controllers exposed to QML)
+- **NumPy** default DSP; **CuPy** optional GPU path via `backend/` abstraction
+- **pytest** for DSP/unit tests; **setuptools** `src/` layout
+
+## Architecture rules
+
+- Keep scene, radar hardware, DSP, and UI in separate modules under `src/radar_sim/`.
+- No business logic in QML — bindings and visuals only.
+- Every GPU code path must have a NumPy fallback with the same interface.
+- Use explicit units in names: `range_m`, `velocity_m_s`, `freq_hz`.
+- Prefer small, focused diffs; match existing naming and patterns before adding abstractions.
+
+## Current phase
+
+Phase 0 (tooling). Next: minimal PyQt6 + QML window, then scene object spawn/placement.
