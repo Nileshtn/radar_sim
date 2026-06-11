@@ -10,9 +10,9 @@ Rectangle {
     property int activeMenu: -1
     readonly property bool menuOpen: activeMenu >= 0
 
-    height: 40
+    height: 30
     color: "#141c28"
-    border.color: "#2a3848"
+    border.color: "#243040"
     border.width: 1
 
     function closeMenus() {
@@ -22,9 +22,9 @@ Rectangle {
     Row {
         id: menuRow
         anchors.left: parent.left
-        anchors.leftMargin: 8
+        anchors.leftMargin: 6
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 2
+        spacing: 0
         z: 2
 
         MenuButton {
@@ -110,33 +110,33 @@ Rectangle {
 
     Rectangle {
         anchors.right: parent.right
-        anchors.rightMargin: 12
+        anchors.rightMargin: 8
         anchors.verticalCenter: parent.verticalCenter
-        width: titleRow.implicitWidth + 16
-        height: 24
-        radius: 4
-        color: "#1e2a3a"
-        border.color: "#334858"
+        width: titleRow.implicitWidth + 12
+        height: 20
+        radius: 3
+        color: "#1a2432"
+        border.color: "#2e3e50"
         border.width: 1
 
         Row {
             id: titleRow
             anchors.centerIn: parent
-            spacing: 6
+            spacing: 5
 
             Rectangle {
-                width: 8
-                height: 8
-                radius: 4
+                width: 6
+                height: 6
+                radius: 3
                 anchors.verticalCenter: parent.verticalCenter
                 color: "#3d9eff"
             }
 
             Text {
                 text: "FMCW Radar Simulator"
-                color: "#8aa8c8"
-                font.pixelSize: 11
-                font.letterSpacing: 0.5
+                color: "#7a94ac"
+                font.pixelSize: 10
+                font.letterSpacing: 0.4
             }
         }
     }
